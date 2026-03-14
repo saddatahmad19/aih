@@ -1,0 +1,83 @@
+# Default tool registry for aih.
+# Copy this file to ~/.config/aih/registry.toml and customise as needed.
+# Each [[tools]] section defines one launchable tool alias.
+
+[tools.shell]
+command     = "bash"
+args        = []
+env         = []
+cwd         = "~"
+type        = "shell"
+description = "Interactive Bash shell"
+
+[tools.zsh]
+command     = "zsh"
+args        = []
+env         = []
+cwd         = "~"
+type        = "shell"
+description = "Interactive Zsh shell"
+
+[tools.python]
+command     = "python3"
+args        = []
+env         = []
+cwd         = "~"
+type        = "repl"
+description = "Python 3 interactive REPL"
+
+[tools.node]
+command     = "node"
+args        = []
+env         = []
+cwd         = "~"
+type        = "repl"
+description = "Node.js interactive REPL"
+
+[tools.gemini]
+command     = "gemini"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Google Gemini CLI"
+
+[tools.codex]
+command     = "codex"
+args        = ["--cli-mode"]
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "OpenAI Codex CLI"
+
+[tools.claude]
+command     = "claude"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Anthropic Claude Code CLI"
+
+[tools.aider]
+command     = "aider"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Aider AI pair programmer"
+
+[tools.htop]
+command     = "htop"
+args        = []
+env         = []
+cwd         = "~"
+type        = "system"
+description = "Interactive process viewer"
+
+[tools.lazygit]
+command     = "lazygit"
+args        = []
+env         = []
+cwd         = "~"
+type        = "dev"
+description = "Lazygit TUI for git"

@@ -1,0 +1,83 @@
+# .goreleaser.yml — goreleaser v2 configuration for aih
+
+version: 2
+
+project_name: aih
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - id: aih
+    binary: aih
+    main: ./cmd/aih
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.Version={{.Version}}
+    flags:
+      - -trimpath
+
+archives:
+  - id: aih
+    builds: [aih]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - configs/registry.example.toml
+
+checksum:
+  name_template: "checksums.txt"
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"
+      - "Merge branch"
+
+brews:
+  - name: aih
+    repository:
+      owner: aih-project
+      name: homebrew-tap
+    directory: Formula
+    homepage: https://github.com/aih-project/aih
+    description: "AI/shell workspace TUI — PTY-backed multi-pane command launcher"
+    license: MIT
+    install: |
+      bin.install "aih"
+
+nfpms:
+  - id: packages
+    package_name: aih
+    vendor: aih-project
+    homepage: https://github.com/aih-project/aih
+    maintainer: aih-project <noreply@example.com>
+    description: "AI/shell workspace TUI — PTY-backed multi-pane command launcher"
+    license: MIT
+    formats:
+      - deb
+      - rpm
+      - apk
+    contents:
+      - src: configs/registry.example.toml
+        dst: /etc/aih/registry.example.toml

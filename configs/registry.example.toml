@@ -1,0 +1,159 @@
+# aih tool registry — copy to ~/.config/aih/registry.toml
+#
+# Each [tools.<alias>] section defines one launchable tool.
+# Launch with:  /start <alias>
+# Split-add with: /add right <alias>
+#
+# Fields:
+#   command     — executable name (looked up via PATH) or absolute path
+#   args        — default arguments (can be overridden at runtime)
+#   env         — additional environment variables (KEY=VALUE)
+#   cwd         — working directory ("~" is expanded to $HOME)
+#   type        — optional classifier: shell | repl | ai | dev | system
+#   description — shown in /registry list
+
+# ── Shells ────────────────────────────────────────────────────────────────────
+
+[tools.shell]
+command     = "bash"
+args        = []
+env         = []
+cwd         = "~"
+type        = "shell"
+description = "Interactive Bash shell"
+
+[tools.zsh]
+command     = "zsh"
+args        = []
+env         = []
+cwd         = "~"
+type        = "shell"
+description = "Interactive Zsh shell"
+
+[tools.fish]
+command     = "fish"
+args        = []
+env         = []
+cwd         = "~"
+type        = "shell"
+description = "Fish shell"
+
+# ── REPLs ─────────────────────────────────────────────────────────────────────
+
+[tools.python]
+command     = "python3"
+args        = []
+env         = []
+cwd         = "~"
+type        = "repl"
+description = "Python 3 REPL"
+
+[tools.node]
+command     = "node"
+args        = []
+env         = []
+cwd         = "~"
+type        = "repl"
+description = "Node.js REPL"
+
+[tools.ipython]
+command     = "ipython"
+args        = []
+env         = []
+cwd         = "~"
+type        = "repl"
+description = "Enhanced Python shell"
+
+# ── AI tools ──────────────────────────────────────────────────────────────────
+
+[tools.gemini]
+command     = "gemini"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Google Gemini CLI (https://github.com/google-gemini/gemini-cli)"
+
+[tools.codex]
+command     = "codex"
+args        = ["--cli-mode"]
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "OpenAI Codex CLI"
+
+[tools.claude]
+command     = "claude"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Anthropic Claude Code (https://github.com/anthropics/claude-code)"
+
+[tools.aider]
+command     = "aider"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "Aider AI pair programmer (https://aider.chat)"
+
+[tools.gpt]
+command     = "chatgpt"
+args        = []
+env         = []
+cwd         = "~"
+type        = "ai"
+description = "OpenAI ChatGPT CLI"
+
+# ── Dev tools ─────────────────────────────────────────────────────────────────
+
+[tools.lazygit]
+command     = "lazygit"
+args        = []
+env         = []
+cwd         = "~"
+type        = "dev"
+description = "Lazygit TUI for git"
+
+[tools.k9s]
+command     = "k9s"
+args        = []
+env         = []
+cwd         = "~"
+type        = "dev"
+description = "Kubernetes TUI"
+
+[tools.nvim]
+command     = "nvim"
+args        = []
+env         = []
+cwd         = "~"
+type        = "dev"
+description = "Neovim editor"
+
+# ── System tools ──────────────────────────────────────────────────────────────
+
+[tools.htop]
+command     = "htop"
+args        = []
+env         = []
+cwd         = "~"
+type        = "system"
+description = "Interactive process viewer"
+
+[tools.btop]
+command     = "btop"
+args        = []
+env         = []
+cwd         = "~"
+type        = "system"
+description = "Resource monitor"
+
+[tools.bpytop]
+command     = "bpytop"
+args        = []
+env         = []
+cwd         = "~"
+type        = "system"
+description = "Python resource monitor"
